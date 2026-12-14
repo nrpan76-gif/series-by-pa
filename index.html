@@ -122,11 +122,11 @@
   .num svg{width:24px;height:24px}
   .reason h4{font-size:1.12rem;color:var(--main);margin-bottom:4px;line-height:1.4}
   .reason p{color:#3d3437;font-size:1rem;line-height:1.65}
-  .stats{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(130deg,var(--hero1),var(--hero2) 60%,var(--hero3));border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
-  .stat{padding:30px 20px;text-align:center;color:#fff;border-right:1px solid rgba(201,162,75,.25)}
-  .stat:last-child{border-right:none}
-  .stat b{display:block;font-family:"Prompt";font-weight:700;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.1;color:var(--gold)}
-  .stat span{display:block;margin-top:8px;font-size:.95rem;opacity:.85}
+  .stats{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(201,162,75,.6);border-bottom:1px solid rgba(201,162,75,.6)}
+  .stat{padding:26px 18px;text-align:center;position:relative}
+  .stat+.stat::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:rgba(201,162,75,.5)}
+  .stat b{display:block;font-family:"Prompt";font-weight:700;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;color:var(--main)}
+  .stat span{display:block;margin-top:6px;font-size:.9rem;color:var(--muted);line-height:1.5}
 
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
@@ -209,8 +209,10 @@
     .why-photo{max-width:380px;margin:0 auto}
     .reasons{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr}
-    .stat:nth-child(2){border-right:none}
-    .stat:nth-child(-n+2){border-bottom:1px solid rgba(201,162,75,.25)}
+    .stat:nth-child(3)::before{display:none}
+    .stat b{font-size:1.7rem}
+    .stat span{font-size:.82rem}
+    .stat:nth-child(-n+2){border-bottom:1px solid rgba(201,162,75,.3)}
     section{padding:64px 0}
   }
 </style>
@@ -363,22 +365,13 @@
       <div class="stats">
         <div class="stat"><b>2546</b><span>ปีที่เริ่มดูแลลูกค้า</span></div>
         <div class="stat"><b>100+</b><span>ครอบครัวที่ป้าดูแล</span></div>
-        <div class="stat"><b>FChFP</b><span>รุ่นที่ 61 วางแผนการเงิน</span></div>
-        <div class="stat"><b>IC</b><span>ใบอนุญาตผู้แนะนำการลงทุน ก.ล.ต.</span></div>
+        <div class="stat"><b>FChFP</b><span>รุ่นที่ 61 ด้านวางแผนการเงิน</span></div>
+        <div class="stat"><b>2 ใบ</b><span>ใบอนุญาตตัวแทนประกันชีวิต 5601086732<br>ผู้แนะนำการลงทุน (IC) 065987</span></div>
       </div>
     </div>
   </section>
 
-  <!-- CREDS -->
-  <div class="creds">
-    <div class="wrap">
-      <div class="cred"><img src="img/fchfp-logo.jpg" alt="FChFP"><div><b>FChFP</b> รุ่นที่ 61</div></div>
-      <div class="cred"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><b>ใบอนุญาตตัวแทนประกันชีวิต</b> 5601086732</div></div>
-      <div class="cred"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><div><b>ผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2</b> เลขทะเบียน 065987</div></div>
-    </div>
-  </div>
-
-  <!-- HOW -->
+   <!-- HOW -->
   <section id="how">
     <div class="wrap">
       <div class="sec-head">
