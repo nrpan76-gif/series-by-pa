@@ -75,15 +75,29 @@
   .aud .who{font-family:"Prompt";font-size:.86rem;color:var(--main);font-weight:600;letter-spacing:.04em}
   .aud h3{font-size:1.5rem;line-height:1.35;margin:6px 0 18px;color:var(--ink)}
   .aud ul{list-style:none;display:grid;gap:12px;margin-bottom:24px}
-  .aud li{display:flex;gap:12px;align-items:flex-start;color:#3d3437}
-  .aud li::before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--cream);color:var(--main);font-family:"Prompt";font-weight:700;display:grid;place-items:center;font-size:.85rem;margin-top:3px}
+  .aud .ask{font-family:"Prompt";font-weight:600;font-size:.95rem;color:var(--main);margin:0 0 10px}
+  .aud ul.check{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+  .aud ul.check li{display:flex;gap:14px;align-items:flex-start;color:#3d3437;cursor:pointer;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(0,0,0,.08);background:#fff;transition:.2s;user-select:none}
+  .aud ul.check li:hover{border-color:var(--gold)}
+  .aud ul.check li:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .aud ul.check li::before{content:"";flex:0 0 22px;height:22px;border-radius:6px;border:2px solid var(--main);margin-top:4px;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:#1a1205;transition:.2s}
+  .aud ul.check li.on{border-color:var(--gold);background:#FBF3E0}
+  .aud ul.check li.on::before{content:"✓";background:var(--gold);border-color:var(--gold)}
+  .aud .result{display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;padding:14px 18px;border-radius:12px;background:var(--main);color:#fff;font-family:"Prompt";font-weight:500}
+  .aud .result.show{display:flex}
+  .aud .result b{color:var(--gold)}
+  .aud .result .btn{padding:8px 18px;font-size:.92rem}
   .aud .answer{background:var(--cream);border-left:3px solid var(--gold);border-radius:10px;padding:14px 18px;font-size:.98rem}
   .aud .answer b{color:var(--main)}
   .aud.biz{background:linear-gradient(160deg,var(--hero2),var(--hero1));color:#fff}
   .aud.biz h3{color:#fff}
   .aud.biz .who{color:var(--gold)}
-  .aud.biz li{color:rgba(255,255,255,.88)}
-  .aud.biz li::before{background:rgba(255,255,255,.1);color:var(--gold)}
+  .aud.biz .ask{color:var(--gold)}
+  .aud.biz ul.check li{color:rgba(255,255,255,.9);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+  .aud.biz ul.check li::before{border-color:var(--gold)}
+  .aud.biz ul.check li.on{background:rgba(201,162,75,.16);border-color:var(--gold)}
+  .aud.biz .result{background:var(--gold);color:#1a1205}
+  .aud.biz .result b{color:var(--hero1)}
   .aud.biz .answer{background:rgba(255,255,255,.07)}
   .aud.biz .answer b{color:var(--gold)}
 
@@ -236,24 +250,28 @@
         <div class="aud">
           <span class="who">คนทำงาน อายุ 27–45 ปี</span>
           <h3>เงินเดือนขึ้นทุกปี<br>แต่ไม่แน่ใจว่าวางแผนถูกทางไหม</h3>
-          <ul>
-            <li>ใช้สวัสดิการบริษัทมาตลอด แต่ถ้าวันหนึ่งต้องทำประกันเอง ประวัติสุขภาพที่สะสมมาอาจทำให้ทำยากขึ้น</li>
-            <li>จ่ายภาษีปีละมาก แต่ยังใช้สิทธิลดหย่อนไม่ครบ</li>
-            <li>อยากเกษียณตามแผน แต่ไม่รู้ว่าต้องเก็บเดือนละเท่าไร</li>
-            <li>ต้องดูแลทั้งพ่อแม่และลูก ถ้าเราสะดุด ใครรับต่อ</li>
+          <p class="ask">ข้อไหนตรงกับคุณบ้าง? ลองกดติ๊กดูค่ะ</p>
+          <ul class="check">
+            <li role="checkbox" aria-checked="false" tabindex="0">ใช้สวัสดิการบริษัทมาตลอด แต่ถ้าวันหนึ่งต้องทำประกันเอง ประวัติสุขภาพที่สะสมมาอาจทำให้ทำยากขึ้น</li>
+            <li role="checkbox" aria-checked="false" tabindex="0">จ่ายภาษีปีละมาก แต่ยังใช้สิทธิลดหย่อนไม่ครบ</li>
+            <li role="checkbox" aria-checked="false" tabindex="0">อยากเกษียณตามแผน แต่ไม่รู้ว่าต้องเก็บเดือนละเท่าไร</li>
+            <li role="checkbox" aria-checked="false" tabindex="0">ต้องดูแลทั้งพ่อแม่และลูก ถ้าเราสะดุด ใครรับต่อ</li>
           </ul>
           <div class="answer"><b>ป้าช่วย:</b> วางประกันสุขภาพส่วนตัวไว้ตอนยังสุขภาพดี ให้ซ้อนกับสวัสดิการบริษัท พร้อมทำแผนภาษี เงินออม และเกษียณให้เป็นภาพเดียว เห็นชัดว่าตอนนี้อยู่ตรงไหน และต้องทำอะไรต่อ</div>
+          <div class="result" aria-live="polite"><span>คุณติ๊ก <b class="n">0</b> ข้อ ทักมาคุยกับป้า ป้าช่วยวางแผนได้ค่ะ</span><a class="btn btn-line" href="https://line.me/ti/p/Gbsxz8_qQQ" target="_blank" rel="noopener">💬 ทัก LINE ป้า</a></div>
         </div>
         <div class="aud biz">
           <span class="who">เจ้าของกิจการ · ผู้บริหาร</span>
           <h3>ธุรกิจเติบโตแล้ว<br>แต่แผนส่วนตัวกับธุรกิจยังแยกไม่ชัด</h3>
-          <ul>
-            <li>เงินบริษัทกับเงินส่วนตัวปนกัน ไม่รู้ว่าตัวเองมีเท่าไรจริง</li>
-            <li>ถ้าเจ้าของป่วยหนักหรือหยุดงาน ธุรกิจยังเดินต่อได้ไหม</li>
-            <li>อยากมีสวัสดิการดี ๆ ไว้รักษาพนักงานเก่ง</li>
-            <li>อยากส่งต่อทรัพย์สินและธุรกิจให้ลูกอย่างเป็นระบบ</li>
+          <p class="ask">ข้อไหนตรงกับคุณบ้าง? ลองกดติ๊กดูค่ะ</p>
+          <ul class="check">
+            <li role="checkbox" aria-checked="false" tabindex="0">เงินบริษัทกับเงินส่วนตัวปนกัน ไม่รู้ว่าตัวเองมีเท่าไรจริง</li>
+            <li role="checkbox" aria-checked="false" tabindex="0">ถ้าเจ้าของป่วยหนักหรือหยุดงาน ธุรกิจยังเดินต่อได้ไหม</li>
+            <li role="checkbox" aria-checked="false" tabindex="0">อยากมีสวัสดิการดี ๆ ไว้รักษาพนักงานเก่ง</li>
+            <li role="checkbox" aria-checked="false" tabindex="0">อยากส่งต่อทรัพย์สินและธุรกิจให้ลูกอย่างเป็นระบบ</li>
           </ul>
           <div class="answer"><b>ป้าช่วย:</b> วางแผนความมั่งคั่ง คุ้มครองเจ้าของกิจการ สวัสดิการประกันกลุ่มพนักงาน และแผนส่งต่อทรัพย์สิน ดูแลครบทั้งตัวคุณ ครอบครัว และธุรกิจ</div>
+          <div class="result" aria-live="polite"><span>คุณติ๊ก <b class="n">0</b> ข้อ ทักมาคุยกับป้า ป้าช่วยวางแผนได้ค่ะ</span><a class="btn btn-line" href="https://line.me/ti/p/Gbsxz8_qQQ" target="_blank" rel="noopener">💬 ทัก LINE ป้า</a></div>
         </div>
       </div>
     </div>
@@ -411,6 +429,15 @@
       b.classList.add('on');
       const f=b.dataset.f;
       document.querySelectorAll('.clip').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f));
+    });
+  });
+  document.querySelectorAll('ul.check').forEach(ul=>{
+    const card=ul.closest('.aud'), box=card.querySelector('.result'), n=box.querySelector('.n');
+    const update=()=>{const c=ul.querySelectorAll('li.on').length; n.textContent=c; box.classList.toggle('show',c>0);};
+    ul.querySelectorAll('li').forEach(li=>{
+      const t=()=>{li.classList.toggle('on'); li.setAttribute('aria-checked',li.classList.contains('on')); update();};
+      li.addEventListener('click',t);
+      li.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
     });
   });
 </script>
