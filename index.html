@@ -153,20 +153,24 @@
   .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
   .filters button{font-family:"Prompt";font-size:.95rem;padding:8px 20px;border-radius:999px;border:1.5px solid var(--main);background:transparent;color:var(--main);cursor:pointer}
   .filters button.on{background:var(--main);color:#fff}
-  .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+  .clips{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
   .clip{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:.25s;display:flex;flex-direction:column}
   .clip:hover{transform:translateY(-6px)}
-  .thumb{aspect-ratio:4/5;position:relative;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-family:"Prompt";font-weight:700;font-size:1.3rem;line-height:1.35}
+  .thumb{aspect-ratio:9/16;background:#1a1a1a;position:relative;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-family:"Prompt";font-weight:700;font-size:1.3rem;line-height:1.35}
   .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .thumb.health{background:linear-gradient(160deg,#A8323F,#5E0F1C)}
   .thumb.save{background:linear-gradient(160deg,#2F6B4F,#1B4433)}
   .thumb.news{background:linear-gradient(160deg,#2A2A33,#111)}
   .thumb.asset{background:linear-gradient(160deg,#22355E,#121F3B)}
-  .thumb .play{position:absolute;bottom:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:#5E0F1C;display:grid;place-items:center;font-size:1rem;z-index:2}
+  .thumb .play{position:absolute;bottom:14px;right:14px;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3);border-radius:50%;background:rgba(255,255,255,.92);color:#5E0F1C;display:grid;place-items:center;font-size:1rem;z-index:2}
   .clip-body{padding:16px 18px 20px}
   .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cream);color:var(--main);margin-bottom:8px}
   .clip-body h3{font-size:1rem;line-height:1.45;color:var(--ink)}
   .clip.hide{display:none}
+  .clip:hover .play{background:var(--gold);color:#1a1205}
+  .clips-more{text-align:center;margin-top:40px}
+  .btn-fb{background:#1877F2;color:#fff}
+  .btn-fb:hover{background:#1468d6}
 
   /* contact */
   .contact{background:linear-gradient(130deg,var(--hero1),var(--hero2) 60%,var(--hero3));color:#fff}
@@ -217,6 +221,9 @@
     .hero-actions,.proof{justify-content:center}
     .hero-photo img{max-height:380px}
     .why-photo{max-width:380px;margin:0 auto}
+    .clips{grid-template-columns:1fr 1fr;gap:14px}
+    .clip-body{padding:12px 12px 14px}
+    .clip-body h3{font-size:.92rem}
     .reasons{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr}
     .stat:nth-child(3)::before{display:none}
@@ -411,20 +418,23 @@
       </div>
       <div class="filters">
         <button class="on" data-f="all">ทั้งหมด</button>
+        <button data-f="work">คนทำงาน</button>
+        <button data-f="plan">วางแผนชีวิต</button>
         <button data-f="save">ออม/ภาษี</button>
         <button data-f="asset">มีทรัพย์สิน</button>
-        <button data-f="health">สุขภาพ/โรคร้ายแรง</button>
-        <button data-f="news">ข่าวสุขภาพ</button>
       </div>
       <div class="clips">
-        <div class="clip" data-c="health"><div class="thumb health"><img src="img/cover-sick-earner.jpg" alt=""><span class="play">▶</span></div><div class="clip-body"><span class="tag">สุขภาพ</span><h3>ถ้าคนหาเงินหลักของบ้านล้มป่วย ใครจ่ายแทน?</h3></div></div>
-        <div class="clip" data-c="save"><div class="thumb save">สะสมทรัพย์<br>ลดหย่อนภาษี<span class="play">▶</span></div><div class="clip-body"><span class="tag">ออม/ภาษี</span><h3>ออมเงินพร้อมลดหย่อนภาษีไปในตัว</h3></div></div>
-        <div class="clip" data-c="asset"><div class="thumb asset">มีทรัพย์สิน<br>แต่ยังมี pain point<span class="play">▶</span></div><div class="clip-body"><span class="tag">มีทรัพย์สิน</span><h3>มีทรัพย์สินแล้ว ทำไมยังต้องวางแผน</h3></div></div>
-        <div class="clip" data-c="health"><div class="thumb health"><img src="img/cover-kidney.jpg" alt=""><span class="play">▶</span></div><div class="clip-body"><span class="tag">โรคร้ายแรง</span><h3>ไตวาย ค่าใช้จ่ายที่ต้องเตรียมไว้</h3></div></div>
-        <div class="clip" data-c="health"><div class="thumb health">ค่าใช้จ่ายมะเร็ง<br>ที่อยู่นอกบิล<span class="play">▶</span></div><div class="clip-body"><span class="tag">โรคร้ายแรง</span><h3>มะเร็ง: ค่าใช้จ่ายที่โรงพยาบาลไม่ได้เรียกเก็บ</h3></div></div>
-        <div class="clip" data-c="news"><div class="thumb news">HEALTH NEWS<br>ตรวจยีนมะเร็ง<span class="play">▶</span></div><div class="clip-body"><span class="tag">ข่าวสุขภาพ</span><h3>ข่าวตรวจยีนมะเร็ง ใครควรรู้</h3></div></div>
-        <div class="clip" data-c="health"><div class="thumb health">Stroke<br>หลอดเลือดสมอง<span class="play">▶</span></div><div class="clip-body"><span class="tag">โรคร้ายแรง</span><h3>หลอดเลือดสมอง สัญญาณเตือนและการเตรียมตัว</h3></div></div>
-        <div class="clip" data-c="news"><div class="thumb news">HEALTH NEWS<br>อุปกรณ์ใช้ซ้ำ บัตรทอง<span class="play">▶</span></div><div class="clip-body"><span class="tag">ข่าวสุขภาพ</span><h3>อุปกรณ์การแพทย์ใช้ซ้ำ สิทธิบัตรทองครอบคลุมแค่ไหน</h3></div></div>
+        <a class="clip" data-c="work" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/ep0-8reasons.jpg" alt="ปกคลิป: อายุ 30–45 ยังไม่มีประกัน? 8 เหตุผล คุณเป็นแบบไหน" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">คนทำงาน</span><h3>อายุ 30–45 ยังไม่มีประกัน? 8 เหตุผล คุณเป็นแบบไหน</h3></div></a>
+        <a class="clip" data-c="work" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/ep2-welfare.jpg" alt="ปกคลิป: มีสวัสดิการบริษัทแล้ว แต่รู้จักสิทธิของตัวเองดีแค่ไหน?" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">คนทำงาน</span><h3>มีสวัสดิการบริษัทแล้ว แต่รู้จักสิทธิของตัวเองดีแค่ไหน?</h3></div></a>
+        <a class="clip" data-c="plan" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/fchfp1-sick.jpg" alt="ปกคลิป: ถ้าพรุ่งนี้ป่วยหนัก สิทธิ์ที่มีพอจ่ายไหม?" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">วางแผนชีวิต</span><h3>ถ้าพรุ่งนี้ป่วยหนัก สิทธิ์ที่มีพอจ่ายไหม?</h3></div></a>
+        <a class="clip" data-c="plan" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/fchfp2-stopwork.jpg" alt="ปกคลิป: ถ้าต้องหยุดงานหลายเดือน ค่าใช้จ่ายในบ้านใครจ่าย?" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">วางแผนชีวิต</span><h3>ถ้าต้องหยุดงานหลายเดือน ค่าใช้จ่ายในบ้านใครจ่าย?</h3></div></a>
+        <a class="clip" data-c="plan" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/fchfp4-retire.jpg" alt="ปกคลิป: เกษียณแล้ว ค่าใช้จ่ายน้อยลงจริงไหม?" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">วางแผนชีวิต</span><h3>เกษียณแล้ว ค่าใช้จ่ายน้อยลงจริงไหม?</h3></div></a>
+        <a class="clip" data-c="plan" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/fchfp5-family.jpg" alt="ปกคลิป: วันที่เราไม่อยู่ คนที่เรารักจะอยู่อย่างไร?" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">วางแผนชีวิต</span><h3>วันที่เราไม่อยู่ คนที่เรารักจะอยู่อย่างไร?</h3></div></a>
+        <a class="clip" data-c="save" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/saving-tax.jpg" alt="ปกคลิป: ปลายปีลดหย่อนภาษีเต็มสิทธิ ด้วยประกันสะสมทรัพย์" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">ออม/ภาษี</span><h3>ปลายปีลดหย่อนภาษีเต็มสิทธิ ด้วยประกันสะสมทรัพย์</h3></div></a>
+        <a class="clip" data-c="asset" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener"><div class="thumb"><img src="img/clips/asset1.jpg" alt="ปกคลิป: มีบ้าน มีรถ มีที่ดิน แล้วมีจริงเท่าไหร่?" loading="lazy"><span class="play">▶</span></div><div class="clip-body"><span class="tag">มีทรัพย์สิน</span><h3>มีบ้าน มีรถ มีที่ดิน แล้วมีจริงเท่าไหร่?</h3></div></a>
+      </div>
+      <div class="clips-more">
+        <a class="btn btn-fb" href="https://www.facebook.com/nrtrcpapan" target="_blank" rel="noopener">ดูคลิปทั้งหมดที่ Facebook Series by Pa</a>
       </div>
     </div>
   </section>
