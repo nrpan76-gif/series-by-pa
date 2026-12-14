@@ -129,11 +129,16 @@
   .stat span{display:block;margin-top:6px;font-size:.9rem;color:var(--muted);line-height:1.5}
 
   /* steps */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-  .step{background:var(--card);border-radius:var(--radius);padding:28px 22px;box-shadow:var(--shadow);position:relative}
-  .step::before{counter-increment:s;content:"0" counter(s);font-family:"Prompt";font-weight:700;font-size:2.1rem;color:var(--gold);opacity:.9;display:block;line-height:1;margin-bottom:12px}
-  .step h4{font-size:1.08rem;color:var(--main);margin-bottom:6px}
-  .step p{font-size:.96rem;color:var(--muted);line-height:1.6}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;position:relative}
+  .steps::before{content:"";position:absolute;top:31px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,162,75,.45))}
+  .step{text-align:center;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--cream);border:2px solid var(--gold);font-family:"Prompt";font-weight:700;font-size:1.5rem;color:var(--main);box-shadow:0 0 0 8px var(--cream)}
+  .step h4{font-size:1.18rem;color:var(--main);margin-bottom:8px}
+  .step p{font-size:1rem;color:#3d3437;line-height:1.65}
+  .step .get{display:inline-block;margin-top:12px;font-family:"Prompt";font-size:.9rem;font-weight:500;color:#8a6a1f;background:rgba(201,162,75,.14);border-radius:999px;padding:5px 14px}
+  .step .get b{font-weight:600}
+  .how-cta{text-align:center;margin-top:48px}
+  .how-cta p{color:var(--muted);margin-bottom:14px}
 
   /* creds strip */
   .creds{background:var(--cream);padding:40px 0;border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05)}
@@ -201,7 +206,12 @@
   @media (max-width:900px){
     .nav ul li:not(:last-child){display:none}
     .hero-grid,.why-grid,.contact-box,.aud-grid,.pillars{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr;gap:26px}
+    .steps::before{display:none}
+    .step:not(:last-child)::after{content:"";position:absolute;left:31px;top:64px;bottom:-26px;width:2px;background:rgba(201,162,75,.6)}
+    .step{text-align:left;display:grid;grid-template-columns:64px 1fr;column-gap:18px}
+    .step::before{margin:0;grid-row:1/span 3}
+    .step .get{justify-self:start}
     .hero-text{padding:50px 0 0;text-align:center}
     .hero p.lead{margin-left:auto;margin-right:auto}
     .hero-actions,.proof{justify-content:center}
@@ -371,7 +381,7 @@
     </div>
   </section>
 
-   <!-- HOW -->
+  <!-- HOW -->
   <section id="how">
     <div class="wrap">
       <div class="sec-head">
@@ -379,10 +389,14 @@
         <h2>ชัดเจนทุกขั้น <em>ไม่เร่ง ไม่กดดัน</em></h2>
       </div>
       <div class="steps">
-        <div class="step"><h4>คุยเป้าหมาย</h4><p>ฟังว่าคุณและครอบครัวหรือธุรกิจ กำลังวางแผนอะไร กังวลเรื่องไหน</p></div>
-        <div class="step"><h4>ตรวจสุขภาพการเงิน</h4><p>ดูรายได้ ภาษี สวัสดิการ และกรมธรรม์ที่มีอยู่ หาว่าครบแล้วตรงไหน ขาดตรงไหน</p></div>
-        <div class="step"><h4>เสนอแผนที่เข้าใจง่าย</h4><p>สรุปเป็นแผนเดียว พร้อมทางเลือก ให้คุณเห็นภาพก่อนตัดสินใจ</p></div>
-        <div class="step"><h4>ดูแลต่อเนื่อง</h4><p>ทบทวนแผนเมื่อชีวิตเปลี่ยน ช่วยประสานงานเคลม อยู่ด้วยกันระยะยาว</p></div>
+        <div class="step"><h4>คุยเป้าหมาย</h4><p>ฟังว่าคุณและครอบครัวหรือธุรกิจ กำลังวางแผนอะไร กังวลเรื่องไหน</p><span class="get"><b>ได้:</b> เป้าหมายที่ชัดเจน</span></div>
+        <div class="step"><h4>ตรวจสุขภาพการเงิน</h4><p>ดูรายได้ ภาษี สวัสดิการ และกรมธรรม์ที่มีอยู่ หาว่าครบแล้วตรงไหน ขาดตรงไหน</p><span class="get"><b>ได้:</b> เห็นจุดที่ยังขาด</span></div>
+        <div class="step"><h4>เสนอแผนที่เข้าใจง่าย</h4><p>สรุปเป็นแผนเดียว พร้อมทางเลือก ให้คุณเห็นภาพก่อนตัดสินใจ</p><span class="get"><b>ได้:</b> แผนเดียวที่อ่านเข้าใจ</span></div>
+        <div class="step"><h4>ดูแลต่อเนื่อง</h4><p>ทบทวนแผนเมื่อชีวิตเปลี่ยน ช่วยประสานงานเคลม อยู่ด้วยกันระยะยาว</p><span class="get"><b>ได้:</b> คนดูแลที่อยู่ด้วยกันยาว ๆ</span></div>
+      </div>
+      <div class="how-cta">
+        <p>ทุกอย่างเริ่มจากการคุยกันครั้งแรก</p>
+        <a class="btn btn-line" href="https://line.me/ti/p/Gbsxz8_qQQ" target="_blank" rel="noopener">💬 เริ่มขั้นที่ 1 วันนี้ ทัก LINE ป้า</a>
       </div>
     </div>
   </section>
