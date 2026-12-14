@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nrpan76-gif.github.io/series-by-pa/sitemap.xml
+Sitemap: https://seriesbypa.com/sitemap.xml
