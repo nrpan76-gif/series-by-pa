@@ -103,7 +103,7 @@
 
   /* why */
   .why{background:#fff}
-  .why-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+  .why-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:center}
   .why-photo{position:relative}
   .why-photo img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%;object-position:top}
   .why-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:var(--radius);z-index:-1}
@@ -111,11 +111,22 @@
   .why-photo .sig b{color:var(--gold);display:block;font-size:1.05rem}
   .why h2{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.3;margin:4px 0 26px}
   .why h2 em{font-style:normal;color:var(--main)}
-  .reasons{display:grid;gap:20px}
-  .reason{display:grid;grid-template-columns:54px 1fr;gap:18px;align-items:start}
-  .num{width:54px;height:54px;border-radius:14px;background:var(--cream);color:var(--main);font-weight:700;font-size:1.3rem;display:grid;place-items:center;border:1px solid rgba(201,162,75,.5)}
-  .reason h4{font-size:1.12rem;color:var(--ink);margin-bottom:2px}
-  .reason p{color:var(--muted);font-size:.98rem;line-height:1.6}
+  .quote{position:relative;margin:40px 0 10px;padding-left:4px}
+  .quote::before{content:"\201C";position:absolute;left:-14px;top:-52px;font-family:Georgia,serif;font-size:7rem;line-height:1;color:var(--gold);opacity:.55}
+  .quote p{font-family:"Prompt";font-weight:600;font-size:clamp(1.55rem,2.6vw,2.05rem);line-height:1.45;color:var(--ink);position:relative}
+  .quote p em{font-style:normal;color:var(--main)}
+  .quote cite{display:block;margin-top:10px;font-style:normal;font-family:"Prompt";font-size:.95rem;color:var(--gold);font-weight:600}
+  .reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;margin-top:30px}
+  .reason{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
+  .num{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+  .num svg{width:24px;height:24px}
+  .reason h4{font-size:1.12rem;color:var(--main);margin-bottom:4px;line-height:1.4}
+  .reason p{color:#3d3437;font-size:1rem;line-height:1.65}
+  .stats{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(130deg,var(--hero1),var(--hero2) 60%,var(--hero3));border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .stat{padding:30px 20px;text-align:center;color:#fff;border-right:1px solid rgba(201,162,75,.25)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:"Prompt";font-weight:700;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.1;color:var(--gold)}
+  .stat span{display:block;margin-top:8px;font-size:.95rem;opacity:.85}
 
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
@@ -129,7 +140,8 @@
   .creds .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
   .cred{display:flex;gap:14px;align-items:center;background:#fff;border-radius:12px;padding:12px 18px;font-size:.94rem;box-shadow:0 4px 14px rgba(0,0,0,.04)}
   .cred img{width:52px;border-radius:6px}
-  .cred .ic{width:40px;text-align:center;font-size:1.3rem}
+  .cred .ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center}
+  .cred .ic svg{width:20px;height:20px}
   .cred b{color:var(--main)}
 
   /* clips */
@@ -195,6 +207,10 @@
     .hero-actions,.proof{justify-content:center}
     .hero-photo img{max-height:380px}
     .why-photo{max-width:380px;margin:0 auto}
+    .reasons{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(-n+2){border-bottom:1px solid rgba(201,162,75,.25)}
     section{padding:64px 0}
   }
 </style>
@@ -331,13 +347,24 @@
       </div>
       <div>
         <span class="eyebrow" style="color:var(--main)">ทำไมต้องเป็นป้า</span>
-        <h2>คนที่ <em>มองเงินของคุณครบทั้งภาพ</em><br>และอยู่ดูแลจริงในระยะยาว</h2>
+        <blockquote class="quote">
+          <p>ป้าไม่ได้อยากให้คุณมีกรมธรรม์เยอะ<br>ป้าอยากให้วันที่คุณต้องใช้ <em>มันใช้ได้จริง</em></p>
+          <cite>— ป้าป่าน ณพัฐสุดา รุ่งเรือง, FChFP</cite>
+        </blockquote>
         <div class="reasons">
-          <div class="reason"><div class="num">1</div><div><h4>วางแผนก่อน แล้วค่อยเลือกเครื่องมือ</h4><p>ป้าเริ่มจากเป้าหมายและตัวเลขจริงของคุณ ทั้งภาษี เงินออม สุขภาพ เกษียณ และทรัพย์สิน แล้วจึงเลือกเฉพาะสิ่งที่จำเป็น</p></div></div>
-          <div class="reason"><div class="num">2</div><div><h4>คุณวุฒิและใบอนุญาตครบ</h4><p>FChFP รุ่นที่ 61 ด้านการวางแผนการเงิน และใบอนุญาตผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2 จาก ก.ล.ต.</p></div></div>
-          <div class="reason"><div class="num">3</div><div><h4>อยู่ในวงการตั้งแต่ปี 2546</h4><p>ดูแลลูกค้ากว่า 100 ครอบครัว ตั้งแต่วันทำแผน วันเคลม จนถึงวันที่ชีวิตเปลี่ยน ป้ายังอยู่ปรับแผนให้</p></div></div>
-          <div class="reason"><div class="num">4</div><div><h4>พูดด้วยข้อมูล ทุกตัวเลขมีที่มา</h4><p>ป้าทำคลิปความรู้ทุกวัน อธิบายเรื่องยากให้เข้าใจง่าย ไม่แต่งตัวเลข ไม่ขายด้วยความกลัว ให้คุณตัดสินใจเองได้อย่างมั่นใจ</p></div></div>
+          <div class="reason"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div><div><h4>วางแผนก่อน แล้วค่อยเลือกเครื่องมือ</h4><p>ป้าเริ่มจากเป้าหมายและตัวเลขจริงของคุณ ทั้งภาษี เงินออม สุขภาพ เกษียณ และทรัพย์สิน แล้วจึงเลือกเฉพาะสิ่งที่จำเป็น</p></div></div>
+          <div class="reason"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/></svg></div><div><h4>คุณวุฒิและใบอนุญาตครบ</h4><p>FChFP รุ่นที่ 61 ด้านการวางแผนการเงิน และใบอนุญาตผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2 จาก ก.ล.ต.</p></div></div>
+          <div class="reason"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><div><h4>อยู่ในวงการตั้งแต่ปี 2546</h4><p>ดูแลลูกค้ากว่า 100 ครอบครัว ตั้งแต่วันทำแผน วันเคลม จนถึงวันที่ชีวิตเปลี่ยน ป้ายังอยู่ปรับแผนให้</p></div></div>
+          <div class="reason"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h4>พูดด้วยข้อมูล ทุกตัวเลขมีที่มา</h4><p>ป้าทำคลิปความรู้ทุกวัน อธิบายเรื่องยากให้เข้าใจง่าย ไม่แต่งตัวเลข ไม่ขายด้วยความกลัว ให้คุณตัดสินใจเองได้อย่างมั่นใจ</p></div></div>
         </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>2546</b><span>ปีที่เริ่มดูแลลูกค้า</span></div>
+        <div class="stat"><b>100+</b><span>ครอบครัวที่ป้าดูแล</span></div>
+        <div class="stat"><b>FChFP</b><span>รุ่นที่ 61 วางแผนการเงิน</span></div>
+        <div class="stat"><b>IC</b><span>ใบอนุญาตผู้แนะนำการลงทุน ก.ล.ต.</span></div>
       </div>
     </div>
   </section>
@@ -346,8 +373,8 @@
   <div class="creds">
     <div class="wrap">
       <div class="cred"><img src="img/fchfp-logo.jpg" alt="FChFP"><div><b>FChFP</b> รุ่นที่ 61</div></div>
-      <div class="cred"><div class="ic">📜</div><div><b>ใบอนุญาตตัวแทนประกันชีวิต</b> 5601086732</div></div>
-      <div class="cred"><div class="ic">📈</div><div><b>ผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2</b> เลขทะเบียน 065987</div></div>
+      <div class="cred"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><b>ใบอนุญาตตัวแทนประกันชีวิต</b> 5601086732</div></div>
+      <div class="cred"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><div><b>ผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2</b> เลขทะเบียน 065987</div></div>
     </div>
   </div>
 
