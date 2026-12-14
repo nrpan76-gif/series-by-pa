@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series by Pa | วางแผนการเงินสำหรับคนทำงานและเจ้าของกิจการ</title>
+<meta name="description" content="ณพัฐสุดา รุ่งเรือง, FChFP วางแผนการเงินครบทั้งภาษี สุขภาพ เกษียณ และธุรกิจ สำหรับคนทำงานและเจ้าของกิจการ ดูแลลูกค้าต่อเนื่องตั้งแต่ปี 2546">
+<link rel="icon" href="img/logo-circle.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== THEME: น้ำเงินกรมท่า-ทอง (แบบ B) ===== */
+  :root{
+    --main:#1F3A63; --main-dark:#12243F;
+    --hero1:#070D1A; --hero2:#0F1E38; --hero3:#1E3560;
+    --gold:#C9A24B; --gold-soft:#E8D3A0;
+    --cream:#F6F4EF; --ink:#221B1D; --muted:#6B6164; --card:#FFFFFF;
+    --radius:18px; --shadow:0 12px 34px rgba(20,7,9,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Sarabun",sans-serif;background:var(--cream);color:var(--ink);font-size:18px;line-height:1.7}
+  h1,h2,h3,h4,.nav a,.btn,.tag,.eyebrow,.num{font-family:"Prompt",sans-serif}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--main);font-family:"Prompt";font-weight:700;font-size:1.2rem}
+  .brand img{width:44px;height:44px;border-radius:50%}
+  .nav ul{display:flex;gap:24px;list-style:none;align-items:center}
+  .nav ul a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.96rem}
+  .nav ul a:hover{color:var(--main)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600;transition:.2s;border:2px solid transparent;cursor:pointer;font-size:1rem}
+  .btn-gold{background:var(--gold);color:#1a1205}
+  .btn-gold:hover{background:#d9b45e}
+  .btn-line{background:#06C755;color:#fff}
+  .btn-line:hover{background:#05a948}
+  .btn-ghost{border-color:rgba(232,211,160,.7);color:var(--gold-soft);background:transparent}
+  .btn-ghost:hover{background:rgba(232,211,160,.12)}
+  .nav .btn{padding:8px 18px;font-size:.92rem}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(130deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);color:#fff}
+  .hero::before{content:"";position:absolute;left:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(201,162,75,.25)}
+  .hero::after{content:"";position:absolute;right:-100px;top:-140px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(201,162,75,.3)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:30px;min-height:600px;position:relative;z-index:1}
+  .hero-text{padding:76px 0}
+  .eyebrow{display:inline-block;color:var(--gold);font-weight:500;letter-spacing:.06em;font-size:.92rem;margin-bottom:16px;text-transform:uppercase}
+  .eyebrow::before{content:"";display:inline-block;width:28px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+  .hero h1{font-size:clamp(2.1rem,4.3vw,3.35rem);line-height:1.28;font-weight:700;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lead{font-size:1.14rem;opacity:.88;max-width:540px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-photo img{max-height:570px;margin:0 auto;filter:drop-shadow(0 24px 36px rgba(0,0,0,.45))}
+  .proof{display:flex;gap:0;margin-top:44px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:22px}
+  .proof div{padding-right:26px;margin-right:26px;border-right:1px solid rgba(255,255,255,.14)}
+  .proof div:last-child{border:none}
+  .proof b{display:block;font-family:"Prompt";color:var(--gold);font-size:1.3rem;line-height:1.3}
+  .proof span{font-size:.88rem;opacity:.78}
+
+  section{padding:92px 0}
+  .sec-head{text-align:center;margin-bottom:50px}
+  .sec-head .eyebrow{color:var(--main)}
+  .sec-head .eyebrow::before{background:var(--main)}
+  .sec-head h2{font-size:clamp(1.75rem,3.1vw,2.4rem);color:var(--ink);line-height:1.35}
+  .sec-head h2 em{font-style:normal;color:var(--main)}
+  .sec-head p{color:var(--muted);max-width:640px;margin:12px auto 0}
+
+  /* audience */
+  .aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .aud{background:var(--card);border-radius:22px;padding:38px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .aud::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--main),var(--gold))}
+  .aud .who{font-family:"Prompt";font-size:.86rem;color:var(--main);font-weight:600;letter-spacing:.04em}
+  .aud h3{font-size:1.5rem;line-height:1.35;margin:6px 0 18px;color:var(--ink)}
+  .aud ul{list-style:none;display:grid;gap:12px;margin-bottom:24px}
+  .aud li{display:flex;gap:12px;align-items:flex-start;color:#3d3437}
+  .aud li::before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--cream);color:var(--main);font-family:"Prompt";font-weight:700;display:grid;place-items:center;font-size:.85rem;margin-top:3px}
+  .aud .answer{background:var(--cream);border-left:3px solid var(--gold);border-radius:10px;padding:14px 18px;font-size:.98rem}
+  .aud .answer b{color:var(--main)}
+  .aud.biz{background:linear-gradient(160deg,var(--hero2),var(--hero1));color:#fff}
+  .aud.biz h3{color:#fff}
+  .aud.biz .who{color:var(--gold)}
+  .aud.biz li{color:rgba(255,255,255,.88)}
+  .aud.biz li::before{background:rgba(255,255,255,.1);color:var(--gold)}
+  .aud.biz .answer{background:rgba(255,255,255,.07)}
+  .aud.biz .answer b{color:var(--gold)}
+
+  /* why */
+  .why{background:#fff}
+  .why-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+  .why-photo{position:relative}
+  .why-photo img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%;object-position:top}
+  .why-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:var(--radius);z-index:-1}
+  .why-photo .sig{position:absolute;left:-14px;bottom:28px;background:var(--main);color:#fff;padding:12px 18px;border-radius:12px;font-family:"Prompt";font-size:.92rem;line-height:1.4;box-shadow:var(--shadow)}
+  .why-photo .sig b{color:var(--gold);display:block;font-size:1.05rem}
+  .why h2{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.3;margin:4px 0 26px}
+  .why h2 em{font-style:normal;color:var(--main)}
+  .reasons{display:grid;gap:20px}
+  .reason{display:grid;grid-template-columns:54px 1fr;gap:18px;align-items:start}
+  .num{width:54px;height:54px;border-radius:14px;background:var(--cream);color:var(--main);font-weight:700;font-size:1.3rem;display:grid;place-items:center;border:1px solid rgba(201,162,75,.5)}
+  .reason h4{font-size:1.12rem;color:var(--ink);margin-bottom:2px}
+  .reason p{color:var(--muted);font-size:.98rem;line-height:1.6}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{background:var(--card);border-radius:var(--radius);padding:28px 22px;box-shadow:var(--shadow);position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:"Prompt";font-weight:700;font-size:2.1rem;color:var(--gold);opacity:.9;display:block;line-height:1;margin-bottom:12px}
+  .step h4{font-size:1.08rem;color:var(--main);margin-bottom:6px}
+  .step p{font-size:.96rem;color:var(--muted);line-height:1.6}
+
+  /* creds strip */
+  .creds{background:var(--cream);padding:40px 0;border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05)}
+  .creds .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .cred{display:flex;gap:14px;align-items:center;background:#fff;border-radius:12px;padding:12px 18px;font-size:.94rem;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+  .cred img{width:52px;border-radius:6px}
+  .cred .ic{width:40px;text-align:center;font-size:1.3rem}
+  .cred b{color:var(--main)}
+
+  /* clips */
+  .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .filters button{font-family:"Prompt";font-size:.95rem;padding:8px 20px;border-radius:999px;border:1.5px solid var(--main);background:transparent;color:var(--main);cursor:pointer}
+  .filters button.on{background:var(--main);color:#fff}
+  .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+  .clip{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:.25s;display:flex;flex-direction:column}
+  .clip:hover{transform:translateY(-6px)}
+  .thumb{aspect-ratio:4/5;position:relative;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-family:"Prompt";font-weight:700;font-size:1.3rem;line-height:1.35}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.health{background:linear-gradient(160deg,#A8323F,#5E0F1C)}
+  .thumb.save{background:linear-gradient(160deg,#2F6B4F,#1B4433)}
+  .thumb.news{background:linear-gradient(160deg,#2A2A33,#111)}
+  .thumb.asset{background:linear-gradient(160deg,#22355E,#121F3B)}
+  .thumb .play{position:absolute;bottom:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:#5E0F1C;display:grid;place-items:center;font-size:1rem;z-index:2}
+  .clip-body{padding:16px 18px 20px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cream);color:var(--main);margin-bottom:8px}
+  .clip-body h3{font-size:1rem;line-height:1.45;color:var(--ink)}
+  .clip.hide{display:none}
+
+  /* contact */
+  .contact{background:linear-gradient(130deg,var(--hero1),var(--hero2) 60%,var(--hero3));color:#fff}
+  .contact-box{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+  .contact h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.3;margin-bottom:14px}
+  .contact h2 em{font-style:normal;color:var(--gold)}
+  .contact p{opacity:.88;margin-bottom:26px;max-width:520px}
+  .qr{background:#fff;border-radius:var(--radius);padding:22px;text-align:center;color:var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.3);max-width:290px;justify-self:center}
+  .qr img{width:210px;margin:0 auto 10px;border-radius:8px}
+  .qr b{font-family:"Prompt";color:var(--main)}
+
+  footer{background:var(--hero1);color:#cfc4c6;padding:40px 0;font-size:.88rem;line-height:1.7}
+  footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:18px}
+  footer b{color:var(--gold)}
+  .disclaimer{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;opacity:.8}
+
+  /* wealth */
+  .wealth{background:linear-gradient(160deg,var(--hero1),var(--hero2) 60%,var(--hero3));color:#fff}
+  .wealth .sec-head h2{color:#fff}
+  .wealth .sec-head h2 em{color:var(--gold)}
+  .wealth .sec-head .eyebrow{color:var(--gold)}
+  .wealth .sec-head .eyebrow::before{background:var(--gold)}
+  .wealth .sec-head p{color:rgba(255,255,255,.78)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pillar{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,75,.35);border-radius:20px;padding:34px 28px;position:relative}
+  .pillar .en{font-family:"Prompt";font-size:.8rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+  .pillar h3{font-size:1.45rem;margin:4px 0 12px}
+  .pillar .pic{font-size:2rem;margin-bottom:12px}
+  .pillar ul{list-style:none;display:grid;gap:8px}
+  .pillar li{padding-left:22px;position:relative;color:rgba(255,255,255,.85);font-size:.98rem;line-height:1.55}
+  .pillar li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--gold)}
+  .wealth .risk{margin-top:30px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.6)}
+
+  .mock-note{position:fixed;bottom:16px;left:16px;z-index:50;background:var(--gold);color:#1a1205;font-family:"Prompt";font-weight:600;font-size:.8rem;padding:6px 14px;border-radius:999px;box-shadow:var(--shadow)}
+
+  @media (max-width:900px){
+    .nav ul li:not(:last-child){display:none}
+    .hero-grid,.why-grid,.contact-box,.aud-grid,.pillars{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .hero-text{padding:50px 0 0;text-align:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .hero-actions,.proof{justify-content:center}
+    .hero-photo img{max-height:380px}
+    .why-photo{max-width:380px;margin:0 auto}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a class="brand" href="#top"><img src="img/logo-circle.webp" alt="โลโก้ Series by Pa">Series by Pa</a>
+    <ul>
+      <li><a href="#for-you">เหมาะกับใคร</a></li>
+      <li><a href="#wealth">Wealth Planning</a></li>
+      <li><a href="#why">ทำไมต้องเป็นป้า</a></li>
+      <li><a href="#how">ขั้นตอน</a></li>
+      <li><a href="#clips">คลังความรู้</a></li>
+      <li><a class="btn btn-line" href="https://line.me/ti/p/Gbsxz8_qQQ" target="_blank" rel="noopener">นัดคุยกับป้า</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Financial Planning · Series by Pa</span>
+        <h1>คุณสร้างรายได้เก่งแล้ว<br>ให้ป้าช่วยวางแผน<br>ให้เงินนั้น<em>ทำงานครบทุกด้าน</em></h1>
+        <p class="lead">ปกป้องความมั่งคั่ง สร้างรายได้ระยะยาว และส่งต่อให้คนที่รัก ทั้งภาษี สุขภาพ เกษียณ ครอบครัว และธุรกิจ วางเป็นแผนเดียวกันโดยผู้วางแผนการเงินที่มีคุณวุฒิ FChFP ไม่ใช่แค่การขายกรมธรรม์ทีละเล่ม</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://line.me/ti/p/Gbsxz8_qQQ" target="_blank" rel="noopener">นัดคุยวางแผนกับป้า</a>
+          <a class="btn btn-ghost" href="#why">ทำไมต้องเป็นป้า</a>
+        </div>
+        <div class="proof">
+          <div><b>ตั้งแต่ปี 2546</b><span>ดูแลลูกค้าต่อเนื่อง</span></div>
+          <div><b>FChFP</b><span>คุณวุฒิวางแผนการเงิน</span></div>
+          <div><b>IC Complex 2</b><span>ใบอนุญาต ก.ล.ต.</span></div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="img/main-maroon-suit-cutout.webp" alt="ณพัฐสุดา รุ่งเรือง, FChFP">
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section id="for-you">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">เหมาะกับใคร</span>
+        <h2>ป้าทำงานกับคน <em>2 กลุ่ม</em> นี้เป็นหลัก</h2>
+        <p>ถ้าคุณเคยถามตัวเองแบบนี้ ลองคุยกับป้าสักครั้ง</p>
+      </div>
+      <div class="aud-grid">
+        <div class="aud">
+          <span class="who">คนทำงาน อายุ 27–45 ปี รายได้ดี</span>
+          <h3>เงินเดือนขึ้นทุกปี<br>แต่ไม่แน่ใจว่าวางแผนถูกทางไหม</h3>
+          <ul>
+            <li>จ่ายภาษีปีละมาก แต่ยังใช้สิทธิลดหย่อนไม่ครบ</li>
+            <li>มีสวัสดิการบริษัท แต่ถ้าเปลี่ยนงานหรือป่วยหนักจะพอไหม</li>
+            <li>อยากเกษียณตามแผน แต่ไม่รู้ว่าต้องเก็บเดือนละเท่าไร</li>
+            <li>ต้องดูแลทั้งพ่อแม่และลูก ถ้าเราสะดุด ใครรับต่อ</li>
+          </ul>
+          <div class="answer"><b>ป้าช่วย:</b> ทำแผนภาษี เงินออม ความคุ้มครอง และเกษียณให้เป็นภาพเดียว เห็นชัดว่าตอนนี้อยู่ตรงไหน และต้องทำอะไรต่อ</div>
+        </div>
+        <div class="aud biz">
+          <span class="who">เจ้าของกิจการ · ผู้บริหาร</span>
+          <h3>ธุรกิจเติบโตแล้ว<br>แต่แผนส่วนตัวกับธุรกิจยังแยกไม่ชัด</h3>
+          <ul>
+            <li>เงินบริษัทกับเงินส่วนตัวปนกัน ไม่รู้ว่าตัวเองมีเท่าไรจริง</li>
+            <li>ถ้าเจ้าของป่วยหนักหรือหยุดงาน ธุรกิจยังเดินต่อได้ไหม</li>
+            <li>อยากมีสวัสดิการดี ๆ ไว้รักษาพนักงานเก่ง</li>
+            <li>อยากส่งต่อทรัพย์สินและธุรกิจให้ลูกอย่างเป็นระบบ</li>
+          </ul>
+          <div class="answer"><b>ป้าช่วย:</b> วางแผนความมั่งคั่ง คุ้มครองเจ้าของกิจการ สวัสดิการประกันกลุ่มพนักงาน และแผนส่งต่อทรัพย์สิน ดูแลครบทั้งตัวคุณ ครอบครัว และธุรกิจ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEALTH -->
+  <section class="wealth" id="wealth">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Wealth Planning</span>
+        <h2>ปกป้องสิ่งที่สร้างมา <em>และให้เงินสร้างรายได้ต่อ</em></h2>
+        <p>ความมั่งคั่งไม่ได้จบที่การหาเงินได้มาก แต่ต้องไม่สะดุด มีรายได้ไหลเข้ามาต่อเนื่อง และส่งต่อถึงคนที่คุณตั้งใจ</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pic">🛡️</div>
+          <span class="en">Wealth Protection</span>
+          <h3>ปกป้องความมั่งคั่ง</h3>
+          <ul>
+            <li>ไม่ให้ค่ารักษาโรคร้ายแรงกัดกินเงินที่สะสมมา</li>
+            <li>คุ้มครองรายได้ ถ้าคนหาเงินหลักหยุดงาน</li>
+            <li>คุ้มครองเจ้าของกิจการ ให้ธุรกิจเดินต่อได้</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="pic">💧</div>
+          <span class="en">Passive Income</span>
+          <h3>รายได้ระยะยาว</h3>
+          <ul>
+            <li>วางแผนกระแสเงินสดเสริม สำหรับคนที่มีเงินก้อนและอยากให้เงินทำงานต่อ</li>
+            <li>ประกันชีวิตที่สร้างโอกาสรับรายได้ระยะยาว ควบคู่ความคุ้มครองชีวิต</li>
+            <li>วางให้เข้ากับเป้าหมายเกษียณและระดับความเสี่ยงที่คุณรับได้</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="pic">🔑</div>
+          <span class="en">Wealth Transfer</span>
+          <h3>ส่งต่อความมั่งคั่ง</h3>
+          <ul>
+            <li>วางแผนมรดกให้ถึงมือคนที่ตั้งใจ ตามที่ต้องการ</li>
+            <li>เตรียมเงินสดสำหรับภาษีและค่าใช้จ่ายตอนส่งต่อ</li>
+            <li>ส่งต่อธุรกิจให้รุ่นถัดไปอย่างเป็นระบบ</li>
+          </ul>
+        </div>
+      </div>
+      <p class="risk">การลงทุนมีความเสี่ยง ผู้ลงทุนควรทำความเข้าใจลักษณะสินค้า เงื่อนไขผลตอบแทน และความเสี่ยงก่อนตัดสินใจลงทุน</p>
+    </div>
+  </section>
+
+  <!-- WHY PA -->
+  <section class="why" id="why">
+    <div class="wrap why-grid">
+      <div class="why-photo">
+        <img src="img/bow-arms-crossed-smile.jpg" alt="ป้าป่าน">
+        <div class="sig"><b>ณพัฐสุดา รุ่งเรือง, FChFP</b>“ป้าป่าน” แห่ง Series by Pa</div>
+      </div>
+      <div>
+        <span class="eyebrow" style="color:var(--main)">ทำไมต้องเป็นป้า</span>
+        <h2>คนที่ <em>มองเงินของคุณครบทั้งภาพ</em><br>และอยู่ดูแลจริงในระยะยาว</h2>
+        <div class="reasons">
+          <div class="reason"><div class="num">1</div><div><h4>วางแผนก่อน แล้วค่อยเลือกเครื่องมือ</h4><p>ป้าเริ่มจากเป้าหมายและตัวเลขจริงของคุณ ทั้งภาษี เงินออม สุขภาพ เกษียณ และทรัพย์สิน แล้วจึงเลือกเฉพาะสิ่งที่จำเป็น</p></div></div>
+          <div class="reason"><div class="num">2</div><div><h4>คุณวุฒิและใบอนุญาตครบ</h4><p>FChFP รุ่นที่ 61 ด้านการวางแผนการเงิน และใบอนุญาตผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2 จาก ก.ล.ต.</p></div></div>
+          <div class="reason"><div class="num">3</div><div><h4>อยู่ในวงการตั้งแต่ปี 2546</h4><p>ดูแลลูกค้ากว่า 100 ครอบครัว ตั้งแต่วันทำแผน วันเคลม จนถึงวันที่ชีวิตเปลี่ยน ป้ายังอยู่ปรับแผนให้</p></div></div>
+          <div class="reason"><div class="num">4</div><div><h4>พูดด้วยข้อมูล ทุกตัวเลขมีที่มา</h4><p>ป้าทำคลิปความรู้ทุกวัน อธิบายเรื่องยากให้เข้าใจง่าย ไม่แต่งตัวเลข ไม่ขายด้วยความกลัว ให้คุณตัดสินใจเองได้อย่างมั่นใจ</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDS -->
+  <div class="creds">
+    <div class="wrap">
+      <div class="cred"><img src="img/fchfp-logo.jpg" alt="FChFP"><div><b>FChFP</b> รุ่นที่ 61</div></div>
+      <div class="cred"><div class="ic">📜</div><div><b>ใบอนุญาตตัวแทนประกันชีวิต</b> 5601086732</div></div>
+      <div class="cred"><div class="ic">📈</div><div><b>ผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2</b> เลขทะเบียน 065987</div></div>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">ขั้นตอนทำงานกับป้า</span>
+        <h2>ชัดเจนทุกขั้น <em>ไม่เร่ง ไม่กดดัน</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>คุยเป้าหมาย</h4><p>ฟังว่าคุณและครอบครัวหรือธุรกิจ กำลังวางแผนอะไร กังวลเรื่องไหน</p></div>
+        <div class="step"><h4>ตรวจสุขภาพการเงิน</h4><p>ดูรายได้ ภาษี สวัสดิการ และกรมธรรม์ที่มีอยู่ หาว่าครบแล้วตรงไหน ขาดตรงไหน</p></div>
+        <div class="step"><h4>เสนอแผนที่เข้าใจง่าย</h4><p>สรุปเป็นแผนเดียว พร้อมทางเลือก ให้คุณเห็นภาพก่อนตัดสินใจ</p></div>
+        <div class="step"><h4>ดูแลต่อเนื่อง</h4><p>ทบทวนแผนเมื่อชีวิตเปลี่ยน ช่วยประสานงานเคลม อยู่ด้วยกันระยะยาว</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIPS -->
+  <section id="clips" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">คลังความรู้</span>
+        <h2>คลิปสั้นจากป้า <em>ดูจบในหนึ่งนาที</em></h2>
+        <p>อัปเดตทุกวัน 19:00 น. ทาง Facebook Series by Pa</p>
+      </div>
+      <div class="filters">
+        <button class="on" data-f="all">ทั้งหมด</button>
+        <button data-f="save">ออม/ภาษี</button>
+        <button data-f="asset">มีทรัพย์สิน</button>
+        <button data-f="health">สุขภาพ/โรคร้ายแรง</button>
+        <button data-f="news">ข่าวสุขภาพ</button>
+      </div>
+      <div class="clips">
+        <div class="clip" data-c="health"><div class="thumb health"><img src="img/cover-sick-earner.jpg" alt=""><span class="play">▶</span></div><div class="clip-body"><span class="tag">สุขภาพ</span><h3>ถ้าคนหาเงินหลักของบ้านล้มป่วย ใครจ่ายแทน?</h3></div></div>
+        <div class="clip" data-c="save"><div class="thumb save">สะสมทรัพย์<br>ลดหย่อนภาษี<span class="play">▶</span></div><div class="clip-body"><span class="tag">ออม/ภาษี</span><h3>ออมเงินพร้อมลดหย่อนภาษีไปในตัว</h3></div></div>
+        <div class="clip" data-c="asset"><div class="thumb asset">มีทรัพย์สิน<br>แต่ยังมี pain point<span class="play">▶</span></div><div class="clip-body"><span class="tag">มีทรัพย์สิน</span><h3>มีทรัพย์สินแล้ว ทำไมยังต้องวางแผน</h3></div></div>
+        <div class="clip" data-c="health"><div class="thumb health"><img src="img/cover-kidney.jpg" alt=""><span class="play">▶</span></div><div class="clip-body"><span class="tag">โรคร้ายแรง</span><h3>ไตวาย ค่าใช้จ่ายที่ต้องเตรียมไว้</h3></div></div>
+        <div class="clip" data-c="health"><div class="thumb health">ค่าใช้จ่ายมะเร็ง<br>ที่อยู่นอกบิล<span class="play">▶</span></div><div class="clip-body"><span class="tag">โรคร้ายแรง</span><h3>มะเร็ง: ค่าใช้จ่ายที่โรงพยาบาลไม่ได้เรียกเก็บ</h3></div></div>
+        <div class="clip" data-c="news"><div class="thumb news">HEALTH NEWS<br>ตรวจยีนมะเร็ง<span class="play">▶</span></div><div class="clip-body"><span class="tag">ข่าวสุขภาพ</span><h3>ข่าวตรวจยีนมะเร็ง ใครควรรู้</h3></div></div>
+        <div class="clip" data-c="health"><div class="thumb health">Stroke<br>หลอดเลือดสมอง<span class="play">▶</span></div><div class="clip-body"><span class="tag">โรคร้ายแรง</span><h3>หลอดเลือดสมอง สัญญาณเตือนและการเตรียมตัว</h3></div></div>
+        <div class="clip" data-c="news"><div class="thumb news">HEALTH NEWS<br>อุปกรณ์ใช้ซ้ำ บัตรทอง<span class="play">▶</span></div><div class="clip-body"><span class="tag">ข่าวสุขภาพ</span><h3>อุปกรณ์การแพทย์ใช้ซ้ำ สิทธิบัตรทองครอบคลุมแค่ไหน</h3></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-box">
+      <div>
+        <span class="eyebrow">เริ่มต้นวางแผน</span>
+        <h2>แผนการเงินที่ดี<br>เริ่มจาก <em>คุยกันหนึ่งครั้ง</em></h2>
+        <p>เล่าให้ป้าฟังว่าตอนนี้คุณอยู่ตรงไหน และอยากไปถึงตรงไหน ป้าจะช่วยดูว่าควรเริ่มจากเรื่องอะไรก่อน</p>
+        <a class="btn btn-line" href="https://line.me/ti/p/Gbsxz8_qQQ" target="_blank" rel="noopener">💬 แอด LINE: nrtrc_aia</a>
+      </div>
+      <div class="qr">
+        <img src="img/line-qr.jpg" alt="QR Code LINE ป้าป่าน">
+        <b>สแกนเพื่อแอด LINE ป้า</b>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div><b>Series by Pa</b><br>ณพัฐสุดา รุ่งเรือง, FChFP<br>ตัวแทนประกันชีวิต สังกัด บริษัท เอไอเอ จำกัด</div>
+      <div>ใบอนุญาตตัวแทนประกันชีวิต 5601086732<br>ผู้แนะนำการลงทุนตราสารซับซ้อนประเภท 2 เลขทะเบียน 065987</div>
+    </div>
+    <p class="disclaimer">ข้อมูลในเว็บไซต์นี้เป็นความรู้ทั่วไป ไม่ใช่คำแนะนำเฉพาะบุคคล ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง · การลงทุนมีความเสี่ยง ผู้ลงทุนควรทำความเข้าใจลักษณะสินค้า เงื่อนไขผลตอบแทน และความเสี่ยงก่อนตัดสินใจลงทุน · © 2569 Series by Pa</p>
+  </div>
+</footer>
+
+
+<script>
+  document.querySelectorAll('.filters button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const f=b.dataset.f;
+      document.querySelectorAll('.clip').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f));
+    });
+  });
+</script>
+</body>
+</html>
